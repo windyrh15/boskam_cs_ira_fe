@@ -1,0 +1,89 @@
+                <aside id="cs-nav-sidebar" class="cs-nav-sidebar" aria-label="Menu Navigasi Dashboard">
+                    <div class="cs-nav-brand">
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <div style="width:28px; height:28px; border-radius:999px; background:#dc2626; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:12px;">CS</div>
+                            <div>
+                                <div style="font-size:13px; font-weight:800; color:#0f172a; line-height:1.1;">CS DASHBOARD</div>
+                                <div style="font-size:10.5px; color:var(--text-muted);">Menu Navigasi</div>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-outline btn-sm cs-mobile-menu-btn" data-click="close-cs-nav-sidebar" style="padding:4px 8px;">✕</button>
+                    </div>
+
+                    <button type="button" id="nav-item-overview" class="cs-nav-item active" data-click="navigate-cs-section-overview">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            <span>Dashboard</span>
+                        </span>
+                    </button>
+
+                    <button type="button" id="nav-item-tickets" class="cs-nav-item" data-click="navigate-cs-section-tickets-all-all">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+                            <span>Customer Care</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cs-nav-item" data-click="toggle-nav-submenu-submenu-pelanggan">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            <span>Pelanggan</span>
+                        </span>
+                        <span>▾</span>
+                    </button>
+                    <div id="submenu-pelanggan" class="cs-nav-sublist">
+                        <button type="button" id="nav-sub-baru" class="cs-nav-subitem" data-click="navigate-cs-section-tickets-all-pelanggan-baru">Pendaftar Baru</button>
+                        <button type="button" id="nav-sub-aktif" class="cs-nav-subitem" data-click="navigate-cs-section-crm-list-aktif">Pelanggan Aktif (CSV)</button>
+                        <button type="button" id="nav-sub-isolir" class="cs-nav-subitem" data-click="navigate-cs-section-crm-list-isolir">Pelanggan Isolir (CSV)</button>
+                    </div>
+
+                    <button type="button" id="nav-item-dismantle" class="cs-nav-item" data-click="navigate-cs-section-dismantle">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                            <span>Pencopotan (Dismantle)</span>
+                        </span>
+                    </button>
+
+                    <button type="button" id="nav-item-refund" class="cs-nav-item" data-click="navigate-cs-section-refund">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>
+                            <span>Refund</span>
+                        </span>
+                    </button>
+
+                    <button type="button" id="nav-item-flowchart" class="cs-nav-item" data-click="toggle-nav-submenu-submenu-flowchart">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><line x1="12" y1="13" x2="12" y2="15"/></svg>
+                            <span>Flowchart</span>
+                        </span>
+                        <span>▾</span>
+                    </button>
+                    <div id="submenu-flowchart" class="cs-nav-sublist hidden">
+                        <button type="button" id="nav-sub-flow-tickets" class="cs-nav-subitem" data-click="navigate-cs-section-flowchart-tickets">Alur Penanganan Tiket</button>
+                        <button type="button" id="nav-sub-flow-baru" class="cs-nav-subitem" data-click="navigate-cs-section-flowchart-onboarding">Alur Pelanggan Baru</button>
+                        <button type="button" id="nav-sub-flow-dismantle" class="cs-nav-subitem" data-click="navigate-cs-section-flowchart-dismantle">Alur Complain &amp; Dismantle</button>
+                    </div>
+
+                    <button type="button" id="nav-item-csv" class="cs-nav-item hidden" data-admin-only data-click="navigate-cs-section-csv-db">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            <span>Database CSV Pelanggan</span>
+                        </span>
+                    </button>
+
+                    <button type="button" id="nav-item-accounts" class="cs-nav-item hidden" data-admin-only data-click="open-admin-accounts">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 5a3 3 0 0 1 0 6m2 3a4 4 0 0 1 3 4v2"/></svg>
+                            <span>Kelola Akun</span>
+                        </span>
+                    </button>
+
+                    <button type="button" class="cs-nav-item hidden" data-admin-only data-click="open-export-format-modal">
+                        <span class="cs-nav-item-left">
+                            <svg class="icon cs-nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            <span>Export History (CSV / PDF)</span>
+                        </span>
+                    </button>
+
+                    <div class="cs-nav-version">ver. 2.0 • Terpadu</div>
+                </aside>

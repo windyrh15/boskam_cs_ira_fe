@@ -1,0 +1,567 @@
+    <div id="view-customer">
+        <div class="customer-hero">
+            <div>
+                <h1>Portal Pelanggan Mandiri</h1>
+                <p>Pendaftaran Pemasangan Baru, Pengaduan Layanan & Pantau Progres Tiket</p>
+            </div>
+            <div class="live-status-pill">
+                <span class="pulse-dot"></span>
+                <span id="conn-indicator-text">Terhubung Langsung ke Dashboard CS</span>
+            </div>
+        </div>
+
+        <main class="customer-container">
+            <div class="main-card">
+
+                <!-- 3 Tab Layanan Pelanggan -->
+                <nav class="nav-tabs" aria-label="Menu Layanan Pelanggan" style="display:none;">
+                    <button type="button" id="tab-btn-new" class="tab-btn active" data-click="switch-customer-tab-new">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+                        <span>Pelanggan Baru</span>
+                    </button>
+
+                    <button type="button" id="tab-btn-complain" class="tab-btn" data-click="switch-customer-tab-complain">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span>Complain</span>
+                    </button>
+
+                </nav>
+
+                
+                <!-- TAB 1: PELANGGAN BARU (ALUR 2 LANGKAH ALA SALESKIT)      -->
+                
+                <section id="panel-new">
+                    <div class="wizard-header">
+                        <div class="wizard-title-group">
+                            <button type="button" id="btn-wizard-back-top" class="back-circle-btn hidden" data-click="go-to-saleskit-step" title="Kembali ke Langkah 1">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                            </button>
+                            <div>
+                                <div style="font-weight:800; font-size:16px; color:#0f172a;" id="wizard-step-title">Tambah Pelanggan Baru</div>
+                                <div style="font-size:12px; color:var(--text-muted);" id="wizard-step-subtitle">Lengkapi identitas dan wilayah administratif pemasangan</div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-steps-pill">
+                            <span id="w-pill-1" class="w-step active">1. Data & Wilayah</span>
+                            <span style="color:#94a3b8;">›</span>
+                            <span id="w-pill-2" class="w-step">2. Peta & Catatan</span>
+                        </div>
+                    </div>
+
+                    <!-- LANGKAH 1: DATA IDENTITAS & WILAYAH ADMINISTRATIF -->
+                    <div id="saleskit-step-1" class="form-box">
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="sk_nama">Nama Lengkap <span class="req">*</span></label>
+                                <input type="text" id="sk_nama" class="input-control" placeholder="Nama lengkap pelanggan sesuai KTP">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sk_telp">
+                                    <span>Nomor Telepon / WA <span class="req">*</span></span>
+                                    <span id="wa-valid-badge" class="status-pill-inline pill-warn">Format 08 / 62</span>
+                                </label>
+                                <input type="tel" id="sk_telp" class="input-control" inputmode="numeric" placeholder="08xxxxxxxxxx" data-input="handle-phone-live-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sk_nik">
+                                    <span>NIK <span class="req">*</span></span>
+                                    <span id="nik-counter-badge" class="mono status-pill-inline pill-warn">0/16 digit</span>
+                                </label>
+                                <input type="text" id="sk_nik" class="input-control mono" maxlength="16" inputmode="numeric" placeholder="Masukkan 16 digit NIK" data-input="handle-nik-live-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="sk_email">E-Mail</label>
+                                <input type="email" id="sk_email" class="input-control" placeholder="email@domain.com">
+                            </div>
+
+                            <div class="col-span-2 wilayah-divider">
+                                <span style="font-size:13px; font-weight:800; color:#0f172a;">Wilayah Administratif Pemasangan</span>
+                                <button type="button" id="btn-toggle-manual-region" class="link-btn" data-click="toggle-manual-region-mode">Ketik Wilayah Manual</button>
+                            </div>
+
+                            <!-- Mode Dropdown Berjenjang -->
+                            <div id="region-dropdown-fields" class="col-span-2 form-grid form-grid-2" style="gap:14px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_provinsi">Provinsi <span class="req">*</span></label>
+                                    <select id="sk_provinsi" class="select-control" data-change="on-province-change">
+                                        <option value="">Memuat Provinsi...</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kota">Kota / Kabupaten <span class="req">*</span></label>
+                                    <select id="sk_kota" class="select-control" disabled data-change="on-regency-change">
+                                        <option value="">Pilih Kota/Kabupaten</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kecamatan">Kecamatan <span class="req">*</span></label>
+                                    <select id="sk_kecamatan" class="select-control" disabled data-change="on-district-change">
+                                        <option value="">Pilih Kecamatan</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kelurahan">Kelurahan / Desa <span class="req">*</span></label>
+                                    <select id="sk_kelurahan" class="select-control" disabled>
+                                        <option value="">Pilih Kelurahan/Desa</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Mode Ketik Manual -->
+                            <div id="region-manual-fields" class="col-span-2 form-grid form-grid-2 hidden" style="gap:14px;">
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_provinsi_manual">Provinsi <span class="req">*</span></label>
+                                    <input type="text" id="sk_provinsi_manual" class="input-control" placeholder="Masukkan Provinsi">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kota_manual">Kota / Kabupaten <span class="req">*</span></label>
+                                    <input type="text" id="sk_kota_manual" class="input-control" placeholder="Masukkan Kota/Kabupaten">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kecamatan_manual">Kecamatan <span class="req">*</span></label>
+                                    <input type="text" id="sk_kecamatan_manual" class="input-control" placeholder="Masukkan Kecamatan">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="sk_kelurahan_manual">Kelurahan / Desa <span class="req">*</span></label>
+                                    <input type="text" id="sk_kelurahan_manual" class="input-control" placeholder="Masukkan Kelurahan/Desa">
+                                </div>
+                            </div>
+
+                            <!-- RT & RW Bersih Tanpa Angka Contoh -->
+                            <div class="form-group">
+                                <label class="form-label">RT & RW <span class="req">*</span></label>
+                                <div class="rt-rw-grid">
+                                    <input type="text" id="sk_rt" class="input-control mono" maxlength="3" inputmode="numeric" placeholder="RT" data-input="normalize-field" data-blur="pad-rt-rw-input">
+                                    <input type="text" id="sk_rw" class="input-control mono" maxlength="3" inputmode="numeric" placeholder="RW" data-input="normalize-field" data-blur="pad-rt-rw-input">
+                                </div>
+                            </div>
+
+                            <!-- Kode Pos Wajib Tanpa Kata Opsional -->
+                            <div class="form-group">
+                                <label class="form-label" for="sk_kodepos">Kode Pos <span class="req">*</span></label>
+                                <input type="text" id="sk_kodepos" class="input-control mono" maxlength="5" inputmode="numeric" required placeholder="Masukkan kode pos" data-input="normalize-field">
+                            </div>
+                        </div>
+
+                        <div style="margin-top:22px;">
+                            <button type="button" class="btn btn-saleskit-red btn-block" data-click="validate-and-proceed-step2">
+                                <span>Lanjut ke Titik Lokasi & Peta</span>
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- LANGKAH 2: PETA COVERAGE, GPS & CATATAN PATOKAN ALAMAT -->
+                    <div id="saleskit-step-2" class="form-box hidden">
+                        <div id="sk-coverage-banner" class="coverage-banner in-coverage">
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
+                                <span id="sk-coverage-label">Pelanggan di dalam Coverage</span>
+                            </div>
+                            <div class="coverage-toggle-pills">
+                                <button type="button" id="cov-btn-ya" class="cov-pill-btn active" data-click="set-saleskit-coverage">Dalam Coverage</button>
+                                <button type="button" id="cov-btn-tidak" class="cov-pill-btn" data-click="set-saleskit-coverage-2">Belum Tercover</button>
+                            </div>
+                        </div>
+
+                        <div class="map-search-bar">
+                            <div class="map-search-input-wrap">
+                                <span class="map-search-icon">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                </span>
+                                <input type="text" id="map-search-query" class="map-search-input" placeholder="Cari lokasi di peta..." data-keydown="search-location-on-map-enter">
+                            </div>
+                            <button type="button" class="btn btn-dark btn-sm" data-click="search-location-on-map">Cari</button>
+                        </div>
+
+                        <div class="map-wrapper">
+                            <div id="saleskit-map"></div>
+                            <div class="map-overlay-card">
+                                <div style="font-weight:800; color:#0f172a; margin-bottom:2px;">Titik Pemasangan</div>
+                                <div style="color:#475569; font-size:11px; line-height:1.35;">Geser pin atau klik peta untuk menyesuaikan lokasi rumah Anda.</div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-move-location" data-click="move-map-to-current-gps">
+                            <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+                            <span>Pindah ke lokasi saya</span>
+                        </button>
+
+                        <div class="coord-strip">
+                            <div>
+                                <span style="color:var(--text-muted); font-weight:600;">Koordinat Pin: </span>
+                                <span id="sk-coord-display" class="mono" style="font-weight:800; color:#0f172a;">-6.551800, 106.774500</span>
+                            </div>
+                            <a id="sk-gmaps-link" href="https://www.google.com/maps/search/?api=1&query=-6.551800,106.774500" target="_blank" class="link-btn">Buka di Google Maps ↗</a>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom:14px;">
+                            <label class="form-label">
+                                <span>Alamat Lengkap (Wilayah Administratif) <span class="req">*</span></span>
+                                <button type="button" class="link-btn" data-click="go-to-saleskit-step">Ubah Wilayah</button>
+                            </label>
+                            <div id="sk-region-summary" class="region-summary-box">
+                                Kelurahan -, Kec. -, Kota -, Provinsi -, RT -/RW -
+                            </div>
+                        </div>
+
+                        <!-- Catatan Bersih Tanpa Chips & Tanpa Contoh -->
+                        <div class="form-group">
+                            <label class="form-label" for="sk_catatan">
+                                <span>Catatan (Nama Jalan, No. Rumah & Patokan) <span class="req">*</span></span>
+                            </label>
+                            <textarea id="sk_catatan" rows="3" class="textarea-control" required placeholder="Tuliskan nama jalan, nomor rumah, dan patokan lokasi di sini..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-outline" data-click="go-to-saleskit-step">← Kembali</button>
+                            <button type="button" id="btn-submit-saleskit" class="btn btn-saleskit-red" data-click="submit-saleskit-registration">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                                <span id="btn-submit-saleskit-label">Kirim Pendaftaran</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <!-- TAB 2: COMPLAIN                                         -->
+                
+                <section id="panel-complain" class="hidden">
+                    <div style="font-size:13.5px; font-weight:800; margin-bottom:10px;">Pilih Kategori Keluhan Anda</div>
+
+                    <div class="cat-grid-4">
+                        <button type="button" id="card-comp-jaringan" class="visual-card selected" data-click="select-complain-category-jaringan">
+                            <div class="vc-icon-row">
+                                <div class="vc-icon-box">
+                                    <svg class="icon" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+                                </div>
+                                <span class="vc-check">✓</span>
+                            </div>
+                            <div class="vc-title">Jaringan</div>
+                            <div class="vc-desc">Lampu LOS merah, internet mati, koneksi lambat, atau Wi-Fi terputus.</div>
+                        </button>
+
+                        <button type="button" id="card-comp-cpe" class="visual-card" data-click="select-complain-category-cpe-rusak">
+                            <div class="vc-icon-row">
+                                <div class="vc-icon-box">
+                                    <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="14" width="20" height="6" rx="2"/><path d="M6 14V8"/><path d="M18 14V6"/><circle cx="6" cy="17" r="1"/><circle cx="10" cy="17" r="1"/></svg>
+                                </div>
+                                <span class="vc-check">✓</span>
+                            </div>
+                            <div class="vc-title">CPE Rusak</div>
+                            <div class="vc-desc">Modem / ONT mati total, adaptor rusak, port LAN atau indikator error.</div>
+                        </button>
+
+                        <button type="button" id="card-comp-pindah" class="visual-card" data-click="select-complain-category-pindah-lokasi-baru">
+                            <div class="vc-icon-row">
+                                <div class="vc-icon-box">
+                                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <span class="vc-check">✓</span>
+                            </div>
+                            <div class="vc-title">Pindah Lokasi Baru</div>
+                            <div class="vc-desc">Permohonan relokasi perangkat ke wilayah dan titik koordinat baru.</div>
+                        </button>
+
+                        <button type="button" id="card-comp-dismantle" class="visual-card" data-click="select-complain-category-dismantle">
+                            <div class="vc-icon-row">
+                                <div class="vc-icon-box">
+                                    <svg class="icon" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                                </div>
+                                <span class="vc-check">✓</span>
+                            </div>
+                            <div class="vc-title">Dismantle</div>
+                            <div class="vc-desc">Pengambilan perangkat modem / ONT dan penutupan layanan pelanggan.</div>
+                        </button>
+
+                        <button type="button" id="card-comp-refund" class="visual-card" data-click="select-complain-category-refund">
+                            <div class="vc-icon-row">
+                                <div class="vc-icon-box">
+                                    <svg class="icon" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                                </div>
+                                <span class="vc-check">✓</span>
+                            </div>
+                            <div class="vc-title">Refund</div>
+                            <div class="vc-desc">Pengajuan pengembalian dana pembayaran atau tagihan pelanggan.</div>
+                        </button>
+                    </div>
+
+                    <div class="form-box">
+                        <form id="form-complain" data-submit="submit-complain-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label class="form-label" for="comp_id_telp">
+                                        <span>ID Pelanggan / No Telp <span class="req">*</span></span>
+                                        <span id="comp-csv-hint" class="status-pill-inline pill-warn hidden">Data CSV Tersedia</span>
+                                    </label>
+                                    <input type="text" id="comp_id_telp" class="input-control" required placeholder="Masukkan ID Pelanggan atau No Telp/WA" data-input="handle-complain-id-auto-lookup">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="comp_customer_name">Nama Pelanggan <span class="req">*</span></label>
+                                    <input type="text" id="comp_customer_name" class="input-control" required maxlength="240"
+                                        autocomplete="name" placeholder="Isi nama jika pelanggan belum ada di CRM">
+                                    <div id="comp-autofill-banner" class="crm-autofill-pill hidden"></div>
+                                    <div id="comp-customer-readonly" class="hidden" style="background:#f8fafc; border:1.5px solid var(--border-strong); border-radius:12px; padding:12px 14px; display:flex; flex-direction:column; gap:7px;">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                                            <span style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-muted);">Profil Pelanggan (View Only)</span>
+                                            <span id="comp-ro-status" class="badge badge-slate">-</span>
+                                        </div>
+                                        <div style="display:grid; grid-template-columns:1fr; gap:6px; font-size:12.5px;">
+                                            <div style="display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--border-color); padding-bottom:5px;">
+                                                <span style="color:var(--text-muted); font-weight:600;">Nama</span>
+                                                <strong id="comp-ro-nama" style="color:#0f172a; text-align:right;">-</strong>
+                                            </div>
+                                            <div style="display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--border-color); padding-bottom:5px;">
+                                                <span style="color:var(--text-muted); font-weight:600;">Lokasi</span>
+                                                <strong id="comp-ro-lokasi" style="color:#0f172a; text-align:right;">-</strong>
+                                            </div>
+                                            <div style="display:flex; justify-content:space-between; gap:10px; border-bottom:1px dashed var(--border-color); padding-bottom:5px;">
+                                                <span style="color:var(--text-muted); font-weight:600;">No WA</span>
+                                                <strong id="comp-ro-wa" class="mono" style="color:#0f172a; text-align:right;">-</strong>
+                                            </div>
+                                            <div style="display:flex; justify-content:space-between; gap:10px;">
+                                                <span style="color:var(--text-muted); font-weight:600;">SN / BTS</span>
+                                                <strong id="comp-ro-sn-bts" class="mono" style="color:#0f172a; text-align:right;">-</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="comp_longlat">
+                                        <span>Koordinat (Latitude, Longitude)</span>
+                                        <a href="https://www.google.com/maps" target="_blank" class="link-btn" data-click="open-coordinate-in-maps-comp-longlat">Lihat di Google Maps ↗</a>
+                                    </label>
+                                    <div class="input-action-row">
+                                        <input type="text" id="comp_longlat" class="input-control mono" placeholder="Contoh: -6.200000, 106.816666">
+                                        <button type="button" class="btn btn-emerald" data-click="fetch-gps-coordinate-comp-longlat" style="white-space:nowrap;">
+                                            Gunakan lokasi saya
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label" for="comp_location_link">Link Lokasi</label>
+                                    <div class="input-action-row">
+                                        <input type="url" id="comp_location_link" class="input-control" maxlength="2048"
+                                            pattern="https?://.+" placeholder="Tempel link lokasi dari Google Maps"
+                                            data-input="sync-complain-location-link" aria-describedby="comp-location-feedback">
+                                        <button type="button" id="comp-location-resolve" class="btn btn-outline" data-click="resolve-complain-location">Ambil Koordinat</button>
+                                    </div>
+                                    <small id="comp-location-feedback" role="status">Kamu juga bisa mengirim link lokasi saja.</small>
+                                </div>
+
+                                <!-- SUB-FORM JARINGAN -->
+                                <div id="subform-jaringan" style="display:flex; flex-direction:column; gap:14px;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="comp_catatan_jaringan">Catatan Complain Jaringan <span class="req">*</span></label>
+                                        <textarea id="comp_catatan_jaringan" rows="3" class="textarea-control" required placeholder="Tuliskan detail gangguan jaringan Anda di sini..."></textarea>
+                                    </div>
+                                </div>
+
+                                <!-- SUB-FORM CPE RUSAK -->
+                                <div id="subform-cpe" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="comp_catatan_cpe">Catatan Kerusakan <span class="req">*</span></label>
+                                        <textarea id="comp_catatan_cpe" rows="3" class="textarea-control" placeholder="Tuliskan detail kerusakan perangkat CPE/Modem Anda di sini..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="comp_jadwal_cpe_date">Jadwal Penggantian Teknisi/Sales <span class="req">*</span></label>
+                                        <input type="date" id="comp_jadwal_cpe_date" class="input-control">
+                                        <div class="slot-grid" id="slots-cpe">
+                                            <button type="button" class="slot-btn active" data-click="select-time-slot-pagi-cpe">Pagi (09.00 - 12.00)</button>
+                                            <button type="button" class="slot-btn" data-click="select-time-slot-siang-cpe">Siang (13.00 - 15.00)</button>
+                                            <button type="button" class="slot-btn" data-click="select-time-slot-sore-cpe">Sore (15.30 - 17.30)</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SUB-FORM PINDAH LOKASI BARU -->
+                                <div id="subform-pindah" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                                    <div class="form-grid form-grid-2" style="gap:12px;">
+                                        <div class="form-group">
+                                            <label class="form-label" for="pindah_kota">Kota / Kabupaten Tujuan <span class="req">*</span></label>
+                                            <input type="text" id="pindah_kota" class="input-control" placeholder="Masukkan Kota/Kabupaten tujuan">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="pindah_kecamatan">Kecamatan Tujuan <span class="req">*</span></label>
+                                            <input type="text" id="pindah_kecamatan" class="input-control" placeholder="Masukkan Kecamatan tujuan">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label" for="pindah_kelurahan">Kelurahan Tujuan <span class="req">*</span></label>
+                                            <input type="text" id="pindah_kelurahan" class="input-control" placeholder="Masukkan Kelurahan tujuan">
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="form-label">RT / RW Tujuan <span class="req">*</span></label>
+                                            <div class="rt-rw-grid">
+                                                <input type="text" id="pindah_rt" class="input-control mono" maxlength="3" inputmode="numeric" placeholder="RT" data-input="normalize-field" data-blur="pad-rt-rw-input">
+                                                <input type="text" id="pindah_rw" class="input-control mono" maxlength="3" inputmode="numeric" placeholder="RW" data-input="normalize-field" data-blur="pad-rt-rw-input">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="pindah_catatan">Catatan (Nama Jalan, No. Rumah & Patokan Lokasi Baru) <span class="req">*</span></label>
+                                        <textarea id="pindah_catatan" rows="2" class="textarea-control" placeholder="Tuliskan nama jalan, nomor rumah, dan patokan lokasi di sini..."></textarea>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="comp_jadwal_pindah_date">Jadwal Kunjungan Teknisi/Sales <span class="req">*</span></label>
+                                        <input type="date" id="comp_jadwal_pindah_date" class="input-control">
+                                        <div class="slot-grid" id="slots-pindah">
+                                            <button type="button" class="slot-btn active" data-click="select-time-slot-pagi-pindah">Pagi (09.00 - 12.00)</button>
+                                            <button type="button" class="slot-btn" data-click="select-time-slot-siang-pindah">Siang (13.00 - 15.00)</button>
+                                            <button type="button" class="slot-btn" data-click="select-time-slot-sore-pindah">Sore (15.30 - 17.30)</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SUB-FORM DISMANTLE (HANYA ID PELANGGAN & ALASAN) -->
+                                <div id="subform-dismantle" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="dismantle_alasan">Alasan Dismantle (Pengambilan Modem) <span class="req">*</span></label>
+                                        <select id="dismantle_alasan" class="select-control" data-change="toggle-dismantle-other-reason">
+                                            <option value="Berhenti Berlangganan">Berhenti Berlangganan</option>
+                                            <option value="Pindah Luar Area Coverage">Pindah Luar Area Coverage</option>
+                                            <option value="Kendala Jaringan Berulang">Kendala Jaringan Berulang</option>
+                                            <option value="Ganti Provider">Ganti Provider</option>
+                                            <option value="Alasan Lainnya">Alasan Lainnya</option>
+                                        </select>
+                                    </div>
+
+                                    <div id="dismantle-other-wrap" class="form-group hidden">
+                                        <label class="form-label" for="dismantle_alasan_lainnya">Keterangan Alasan Lainnya <span class="req">*</span></label>
+                                        <input type="text" id="dismantle_alasan_lainnya" class="input-control" placeholder="Tuliskan alasan dismantle...">
+                                    </div>
+                                </div>
+
+                                <!-- SUB-FORM REFUND -->
+                                <div id="subform-refund" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                                    <div class="form-group">
+                                        <label class="form-label" for="refund_alasan">Alasan Refund <span class="req">*</span></label>
+                                        <select id="refund_alasan" class="select-control" data-change="toggle-refund-other-reason">
+                                            <option value="Tidak Tercover Jaringan">Tidak Tercover Jaringan</option>
+                                            <option value="Pembayaran Ganda / Double Billing">Pembayaran Ganda / Double Billing</option>
+                                            <option value="Pembatalan Pemasangan">Pembatalan Pemasangan</option>
+                                            <option value="Kendala Layanan / Gangguan">Kendala Layanan / Gangguan</option>
+                                            <option value="Alasan Lainnya">Alasan Lainnya</option>
+                                        </select>
+                                    </div>
+
+                                    <div id="refund-other-wrap" class="form-group hidden">
+                                        <label class="form-label" for="refund_alasan_lainnya">Keterangan Alasan Refund Lainnya <span class="req">*</span></label>
+                                        <input type="text" id="refund_alasan_lainnya" class="input-control" placeholder="Tuliskan alasan refund...">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="refund_bank">Nama Bank <span class="req">*</span></label>
+                                        <input type="text" id="refund_bank" class="input-control" list="refund-bank-list" autocomplete="off" placeholder="Pilih atau ketik nama bank, mis. BCA">
+                                        <datalist id="refund-bank-list">
+                                            <option value="BCA"></option>
+                                            <option value="BRI"></option>
+                                            <option value="BNI"></option>
+                                            <option value="Mandiri"></option>
+                                            <option value="BSI (Bank Syariah Indonesia)"></option>
+                                            <option value="CIMB Niaga"></option>
+                                            <option value="Permata"></option>
+                                            <option value="BTN"></option>
+                                            <option value="Danamon"></option>
+                                            <option value="Bank Mega"></option>
+                                            <option value="OCBC"></option>
+                                            <option value="Maybank"></option>
+                                            <option value="Panin"></option>
+                                            <option value="Bank Jago"></option>
+                                            <option value="SeaBank"></option>
+                                            <option value="Jenius (BTPN)"></option>
+                                            <option value="blu by BCA Digital"></option>
+                                            <option value="Bank Neo Commerce"></option>
+                                            <option value="Bank DKI"></option>
+                                            <option value="Bank BJB"></option>
+                                        </datalist>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="refund_rek_nama">Nama Pemilik Rekening <span class="req">*</span></label>
+                                        <input type="text" id="refund_rek_nama" class="input-control" autocomplete="off" placeholder="Sesuai nama di buku tabungan / aplikasi bank">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label" for="refund_rek_no">No. Rekening <span class="req">*</span></label>
+                                        <input type="text" id="refund_rek_no" class="input-control mono" inputmode="numeric" autocomplete="off" placeholder="Hanya angka, tanpa spasi atau tanda hubung">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Bukti Transfer <span class="req">*</span></label>
+                                        <input type="file" id="refund_bukti_file" accept="image/*" class="hidden" data-change="handle-refund-proof-select">
+                                        <label for="refund_bukti_file" id="refund-proof-drop" class="proof-drop">
+                                            <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                                            <div>
+                                                <strong>Pilih gambar bukti transfer</strong>
+                                                <span class="proof-hint">Foto atau screenshot (JPG/PNG). Ukuran dikecilkan otomatis.</span>
+                                            </div>
+                                        </label>
+                                        <div id="refund-proof-preview" class="proof-preview hidden">
+                                            <img id="refund-proof-img" alt="Pratinjau bukti transfer" data-click="open-refund-proof-image">
+                                            <div class="proof-meta">
+                                                <div id="refund-proof-name" class="proof-name">-</div>
+                                                <div id="refund-proof-size" class="proof-size">-</div>
+                                            </div>
+                                            <button type="button" class="btn btn-outline btn-sm" data-click="clear-refund-proof">Hapus</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <span style="font-size:12px; color:var(--text-muted);">Laporan langsung masuk ke Dashboard CS</span>
+                                <button type="submit" id="btn-submit-complain" class="btn btn-primary">
+                                    <svg class="icon icon-sm" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                    Kirim Complain Sekarang
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- KARTU STRUK KONFIRMASI SETELAH SUBMIT -->
+                <div id="receipt-card" class="receipt-card hidden">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+                        <div style="display:flex; align-items:center; gap:9px; color:#065f46; font-weight:800; font-size:15.5px;">
+                            <svg class="icon" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                            <span>Tiket Berhasil Dikirim ke Dashboard CS!</span>
+                        </div>
+                        <span id="receipt-ticket-code" class="receipt-code-pill">—</span>
+                    </div>
+
+                    <p style="font-size:13px; color:#047857;">
+                        Simpan Nomor Tiket di atas untuk memantau progres penanganan serta membaca balasan resmi dari petugas CS.
+                    </p>
+
+                    <div class="receipt-btn-row">
+                        <button type="button" class="btn btn-outline btn-sm" data-click="copy-receipt-ticket-code">Salin Nomor Tiket</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-click="go-track-submitted-ticket">Pantau Status Tiket</button>
+                        <button type="button" class="btn btn-emerald btn-sm" data-click="send-receipt-to-whats-app-cs">Kirim ke WhatsApp CS</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+            </div>
+        </main>
+    </div>
+
+    
+    <!-- MODE 2: DASHBOARD CS (LOGIN + RBAC: ADMIN BISA EDIT, CS01/02 VIEW)  -->

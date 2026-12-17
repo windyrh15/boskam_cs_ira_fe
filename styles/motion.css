@@ -1,0 +1,58 @@
+/* ===================================================================== */
+/* LATAR BELAKANG GRADASI BIRU-PUTIH BERGERAK                            */
+/* Lapisan tetap di belakang seluruh konten. Hanya memakai transform     */
+/* (dijalankan GPU) sehingga ringan dan tidak mengganggu scroll.         */
+/* Untuk mengubah: ganti warna pada linear-gradient, atau ubah durasi    */
+/* "24s" (lebih kecil = lebih cepat). Hapus blok ini untuk kembali.      */
+/* ===================================================================== */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.75) 0, rgba(255, 255, 255, 0) 22%),
+        radial-gradient(circle at 72% 64%, rgba(255, 255, 255, 0.6) 0, rgba(255, 255, 255, 0) 20%),
+        linear-gradient(120deg, #ffffff 0%, #e0f2fe 10%, #93c5fd 22%, #bae6fd 34%, #ffffff 46%,
+                        #dbeafe 56%, #7dd3fc 68%, #bfdbfe 80%, #ffffff 92%, #e0f2fe 100%);
+    will-change: transform;
+    animation: bgFlow 24s ease-in-out infinite alternate;
+}
+
+@keyframes bgFlow {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-50%, -50%, 0); }
+}
+
+/* Mode Portal Pelanggan: pita gelap di atas (tempat judul) tetap seperti semula */
+body.mode-customer-bg::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 265px;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(180deg, #0f172a 0%, #1e1b4b 135px, #0e7490 100%);
+}
+
+/* Tema gelap: versi biru tua agar tidak menyilaukan */
+body.dark-theme::before {
+    background:
+        radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.18) 0, rgba(56, 189, 248, 0) 24%),
+        radial-gradient(circle at 72% 64%, rgba(99, 102, 241, 0.16) 0, rgba(99, 102, 241, 0) 22%),
+        linear-gradient(120deg, #0b1120 0%, #0f1f3d 12%, #12306b 24%, #0b1120 36%, #0e2a52 48%,
+                        #16408a 60%, #0b1120 72%, #10264d 84%, #0b1120 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before { animation: none; }
+}
+@media print {
+    body::before, body::after { display: none !important; }
+}

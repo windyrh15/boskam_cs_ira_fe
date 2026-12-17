@@ -1,0 +1,406 @@
+    <div id="view-cs" class="hidden">
+
+        <!-- FORM LOGIN PETUGAS CS (BERSIH TANPA DAFTAR AKUN & TANPA SANDI TERBUKA) -->
+        <div id="cs-login-screen" class="cs-login-wrapper">
+            <div class="cs-login-card">
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+                    <div class="brand-badge-icon" style="width:44px; height:44px;">
+                        <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <div>
+                        <h2 style="font-size:18px; font-weight:800; color:#0f172a;">Login Dashboard CS</h2>
+                        <p style="font-size:12.5px; color:var(--text-muted);">Masuk menggunakan Username & Password Anda</p>
+                    </div>
+                </div>
+
+                <form data-submit="handle-cs-login" style="display:flex; flex-direction:column; gap:15px;">
+                    <div class="form-group">
+                        <label class="form-label" for="login_cs_id">Username <span class="req">*</span></label>
+                        <input type="text" id="login_cs_id" class="input-control mono" required autocomplete="username" placeholder="Masukkan Username">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="login_cs_pass">Password <span class="req">*</span></label>
+                        <input type="password" id="login_cs_pass" class="input-control" required autocomplete="current-password" placeholder="Masukkan Password">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top:4px;">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                        Masuk ke Dashboard CS
+                    </button>
+                </form>
+
+                <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-color); text-align:center;">
+                    <button type="button" class="link-btn" data-click="switch-app-mode-customer">← Kembali ke Portal Pelanggan</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- WORKSPACE DASHBOARD CS (TERBUKA SETELAH LOGIN) -->
+        <div id="cs-workspace-screen" class="cs-dash-container hidden">
+            <div id="cs-nav-backdrop" class="cs-nav-backdrop" data-click="close-cs-nav-sidebar"></div>
+
+            <div class="cs-app-shell">
+                <!-- SIDEBAR MENU KIRI (DEALER / CS DASHBOARD) -->
+<!-- include:dashboard-sidebar -->
+
+                <!-- KOLOM KONTEN UTAMA DASHBOARD -->
+                <div class="cs-main-col">
+
+            <!-- Session & Role Header -->
+            <div class="cs-session-bar">
+                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-outline btn-sm cs-mobile-menu-btn" data-click="open-cs-nav-sidebar">
+                        ☰ Menu
+                    </button>
+                    <div>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span id="cs-session-name" style="font-weight:800; font-size:15.5px;">Petugas CS</span>
+                            <span id="cs-session-id" class="mono badge badge-slate">CS01</span>
+                            <span id="cs-session-role-badge" class="badge badge-amber">View Only (Tidak Bisa Edit)</span>
+                        </div>
+                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                            Pusat Antrean Tiket Pelanggan Baru & Pengaduan Layanan
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                    <button type="button" id="btn-admin-integrations" data-admin-only class="btn btn-outline btn-sm hidden" data-click="open-connection-modal">
+                        Integrasi & Cloud
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm hidden" data-admin-only data-click="open-crm-sidebar">
+                        Import CSV
+                    </button>
+                    <button type="button" class="btn btn-outline btn-sm hidden" data-admin-only data-click="open-export-format-modal">
+                        Ekspor (CSV / PDF)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Peringatan Ketat untuk Akun View Only (CS01 / CS02) -->
+            <div id="cs-readonly-banner" class="readonly-notice-banner hidden">
+                <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>
+                    <strong>Mode Viewer:</strong> Akun <span id="ro-id-label" class="mono"></span> dapat melihat data dan status tiket.
+                </span>
+            </div>
+
+            
+            <!-- SECTION 1: DASHBOARD OVERVIEW (GRAFIK & FLOWCHART)      -->
+            
+            <div id="cs-section-overview" style="display:flex; flex-direction:column; gap:16px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                    <h2 style="font-size:18px; font-weight:800; color:#0f172a;">Dashboard Overview</h2>
+                    <button type="button" class="btn btn-primary btn-sm" data-click="navigate-cs-section-tickets-all-all">
+                        Lihat Daftar Tiket ID Card →
+                    </button>
+                </div>
+
+                <!-- 8 Kartu KPI (4 Tiket + 4 CRM CSV) -->
+                <div class="kpi-grid">
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-tickets-all-all">
+                        <div class="kpi-top-row"><span class="kpi-label">Total Tiket Masuk</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-kpi-total" class="kpi-val" style="color:#0f172a;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-tickets-open-all">
+                        <div class="kpi-top-row"><span class="kpi-label">Open (Menunggu)</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-kpi-open" class="kpi-val" style="color:#0284c7;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-tickets-proses-all">
+                        <div class="kpi-top-row"><span class="kpi-label">Proses Penanganan</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-kpi-proses" class="kpi-val" style="color:#d97706;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-tickets-selesai-all">
+                        <div class="kpi-top-row"><span class="kpi-label">Selesai</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-kpi-selesai" class="kpi-val" style="color:#059669;">0</div>
+                    </button>
+
+                    <button type="button" class="kpi-card" data-click="open-crm-sidebar">
+                        <div class="kpi-top-row"><span class="kpi-label">Total Customer CSV</span><span class="kpi-filter-hint">CSV ↗</span></div>
+                        <div id="ov-crm-total" class="kpi-val" style="color:#334155;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-crm-list-aktif">
+                        <div class="kpi-top-row"><span class="kpi-label">Customer Aktif</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-crm-aktif" class="kpi-val" style="color:#059669;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-crm-list-isolir">
+                        <div class="kpi-top-row"><span class="kpi-label">Customer Isolir</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-crm-isolir" class="kpi-val" style="color:#d97706;">0</div>
+                    </button>
+                    <button type="button" class="kpi-card" data-click="navigate-cs-section-dismantle">
+                        <div class="kpi-top-row"><span class="kpi-label">Tiket Dismantle</span><span class="kpi-filter-hint">Lihat ↗</span></div>
+                        <div id="ov-kpi-dismantle" class="kpi-val" style="color:#dc2626;">0</div>
+                    </button>
+                </div>
+
+
+
+                <!-- Baris Grafik Utama + Tabel Ringkasan Status -->
+                <div class="dash-charts-row dash-charts-row-main">
+                    <div class="dash-panel-card">
+                        <div class="dash-panel-title">
+                            <span>Tren Tiket Masuk &amp; Selesai</span>
+                            <span style="font-size:11.5px; color:var(--text-muted); font-weight:600;">Grafik Harian</span>
+                        </div>
+                        <div style="position:relative; height:250px;">
+                            <canvas id="chart-tickets-trend"></canvas>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; flex-direction:column; gap:14px;">
+                        <div class="dash-panel-card">
+                            <div class="dash-panel-title">Total Tiket Per Status</div>
+                            <table class="status-summary-table">
+                                <thead><tr><th>Status Tiket</th><th style="text-align:right;">Jumlah</th></tr></thead>
+                                <tbody id="ov-table-ticket-status"></tbody>
+                            </table>
+                        </div>
+                        <div class="dash-panel-card">
+                            <div class="dash-panel-title">Pelanggan CSV Per Status</div>
+                            <table class="status-summary-table">
+                                <thead><tr><th>Status Pelanggan</th><th style="text-align:right;">Jumlah</th></tr></thead>
+                                <tbody id="ov-table-crm-status"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Baris Grafik Kategori & Wilayah -->
+                <div class="dash-charts-row dash-charts-row-2">
+                    <div class="dash-panel-card">
+                        <div class="dash-panel-title">Distribusi Tiket per Layanan</div>
+                        <div style="position:relative; height:230px;">
+                            <canvas id="chart-tickets-category"></canvas>
+                        </div>
+                    </div>
+                    <div class="dash-panel-card">
+                        <div class="dash-panel-title">Total Customer Per Cluster (CSV)</div>
+                        <div style="position:relative; height:230px;">
+                            <canvas id="chart-crm-region"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <!-- SECTION 2: CUSTOMER CARE (DAFTAR TIKET ID CARD)         -->
+            
+            <div id="cs-section-tickets" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+
+            <h2 id="cs-special-ticket-heading" class="hidden"></h2>
+
+            <!-- 4 Kartu KPI (Klik langsung untuk memfilter status tiket) -->
+            <div class="kpi-grid">
+                <button type="button" id="kpi-card-ALL" class="kpi-card active-all" data-click="set-cs-status-filter-all">
+                    <div class="kpi-top-row">
+                        <span class="kpi-label">Total Tiket Masuk</span>
+                        <span class="kpi-filter-hint">Semua</span>
+                    </div>
+                    <div id="kpi-total" class="kpi-val" style="color:#0f172a;">0</div>
+                </button>
+                <button type="button" id="kpi-card-Open" class="kpi-card" data-click="set-cs-status-filter-open">
+                    <div class="kpi-top-row">
+                        <span class="kpi-label">Open (Menunggu)</span>
+                        <span class="kpi-filter-hint">Filter ▾</span>
+                    </div>
+                    <div id="kpi-open" class="kpi-val" style="color:#0284c7;">0</div>
+                </button>
+                <button type="button" id="kpi-card-Proses" class="kpi-card" data-click="set-cs-status-filter-proses">
+                    <div class="kpi-top-row">
+                        <span class="kpi-label">Proses Penanganan</span>
+                        <span class="kpi-filter-hint">Filter ▾</span>
+                    </div>
+                    <div id="kpi-proses" class="kpi-val" style="color:#d97706;">0</div>
+                </button>
+                <button type="button" id="kpi-card-Selesai" class="kpi-card" data-click="set-cs-status-filter-selesai">
+                    <div class="kpi-top-row">
+                        <span class="kpi-label">Selesai</span>
+                        <span class="kpi-filter-hint">Filter ▾</span>
+                    </div>
+                    <div id="kpi-selesai" class="kpi-val" style="color:#059669;">0</div>
+                </button>
+            </div>
+
+            <!-- Filter Status, Kategori & Pencarian -->
+            <div class="filter-toolbar">
+                <div class="filter-toolbar-row">
+                    <div class="filter-pills" id="status-filter-pills">
+                        <span class="filter-group-label">Status:</span>
+                        <button type="button" id="sf-ALL" class="f-pill active" data-click="set-cs-status-filter-all">
+                            <span>Semua</span>
+                            <span id="sf-count-ALL" class="f-pill-count">0</span>
+                        </button>
+                        <button type="button" id="sf-Open" class="f-pill" data-click="set-cs-status-filter-open">
+                            <span class="idcard-status-dot dot-open"></span>
+                            <span>Open</span>
+                            <span id="sf-count-Open" class="f-pill-count">0</span>
+                        </button>
+                        <button type="button" id="sf-Proses" class="f-pill" data-click="set-cs-status-filter-proses">
+                            <span class="idcard-status-dot dot-proses"></span>
+                            <span>Proses Penanganan</span>
+                            <span id="sf-count-Proses" class="f-pill-count">0</span>
+                        </button>
+                        <button type="button" id="sf-Selesai" class="f-pill" data-click="set-cs-status-filter-selesai">
+                            <span class="idcard-status-dot dot-selesai"></span>
+                            <span>Selesai</span>
+                            <span id="sf-count-Selesai" class="f-pill-count">0</span>
+                        </button>
+                    </div>
+
+                    <div style="flex:1; min-width:220px; max-width:340px;">
+                        <input type="text" id="cs-search-input" class="input-control" style="padding:8px 12px; font-size:13px;" placeholder="Cari tiket, nama, nomor WA, wilayah..." data-input="render-cs-tickets-list">
+                    </div>
+                </div>
+
+                <div class="filter-toolbar-row" style="padding-top:10px; border-top:1px dashed var(--border-color);">
+                    <div class="filter-pills" id="category-filter-pills">
+                        <span class="filter-group-label">Kategori:</span>
+                        <button type="button" id="cf-ALL" class="f-pill active" data-click="set-cs-category-filter-all">Semua Kategori</button>
+                        <button type="button" id="cf-Pelanggan Baru" class="f-pill" data-click="set-cs-category-filter-pelanggan-baru">Pelanggan Baru</button>
+                        <button type="button" id="cf-Complain" class="f-pill" data-click="set-cs-category-filter-complain">Complain</button>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:6px;">
+                        <span class="filter-group-label">Urutkan:</span>
+                        <select id="cs-sort-select" class="select-control" style="width:auto; padding:6px 10px; font-size:12px;" data-change="render-cs-tickets-list-2">
+                            <option value="oldest_unsolved">Terlama Belum Selesai (Prioritas)</option>
+                            <option value="newest">Terbaru Masuk</option>
+                            <option value="oldest">Terlama Masuk</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cs-active-filter-bar" class="cs-active-filter-bar"></div>
+
+            <!-- Daftar Tiket -->
+            <div id="cs-tickets-list" class="ticket-table-card"></div>
+
+            </div><!-- /#cs-section-tickets -->
+
+            
+            <!-- SECTION 3: DAFTAR PELANGGAN CSV (AKTIF / ISOLIR)        -->
+            
+            <div id="cs-section-crm-list" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+                <div class="dash-panel-card">
+                    <div class="dash-panel-title">
+                        <span id="crm-list-section-title">Daftar Pelanggan CSV</span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-primary btn-sm hidden" data-admin-only data-click="open-crm-sidebar">Import / Ganti CSV</button>
+                            <button type="button" class="btn btn-outline btn-sm" data-click="navigate-cs-section-overview">← Kembali ke Dashboard</button>
+                        </div>
+                    </div>
+                    <input type="text" id="crm-list-search" class="input-control" style="padding:9px 13px; font-size:13.5px;" placeholder="Filter nama, ID Pelanggan, atau wilayah..." data-input="render-crm-directory-list">
+                </div>
+                <div id="crm-directory-cards" class="ticket-table-card"></div>
+            </div>
+
+            
+            <!-- SECTION 4: FLOWCHART ALUR LAYANAN (DARI MENU SIDEBAR)   -->
+            
+            <div id="cs-section-flowchart" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="dash-panel-card">
+                    <div class="dash-panel-title">
+                        <span id="flowchart-section-title">Flowchart Alur Penanganan Tiket</span>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" id="fc-tab-tickets" class="f-pill active" data-click="navigate-cs-section-flowchart-tickets">Penanganan Tiket</button>
+                            <button type="button" id="fc-tab-onboarding" class="f-pill" data-click="navigate-cs-section-flowchart-onboarding">Pelanggan Baru</button>
+                            <button type="button" id="fc-tab-dismantle" class="f-pill" data-click="navigate-cs-section-flowchart-dismantle">Complain &amp; Dismantle</button>
+                        </div>
+                    </div>
+                    <div id="flowchart-render-area"></div>
+                </div>
+            </div>
+
+            
+            <!-- SECTION 5: HALAMAN KHUSUS UPLOAD CSV & CARI PELANGGAN   -->
+            
+            <div id="cs-section-csv-db" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="dash-panel-card">
+                    <div class="dash-panel-title">
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <span>Database Pelanggan (Upload CSV / Excel)</span>
+                            <span id="crm-db-count-badge" class="badge badge-slate">0 Data Pelanggan</span>
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <input type="file" id="crm-csv-file-input" accept=".csv,.xlsx,.xls" class="hidden" data-change="handle-crm-file-import">
+                            <button type="button" class="btn btn-primary btn-sm" data-click="trigger-crm-csv-upload">
+                                Upload File CSV / Excel
+                            </button>
+                            <button type="button" id="btn-clear-crm-db" class="btn btn-outline btn-sm hidden" style="color:var(--rose); border-color:var(--rose-border);" data-click="clear-crm-database">
+                                Hapus DB
+                            </button>
+                        </div>
+                    </div>
+                    <p style="font-size:12.5px; color:var(--text-muted);">
+                        Unggah file <code>.csv</code> atau <code>.xlsx</code> CRM untuk mencari ID Pelanggan dan mengisi data otomatis ke form Complain atau Dismantle.
+                    </p>
+                    <div class="input-action-row">
+                        <input type="text" id="dash-crm-search-input" class="input-control" placeholder="Cari ID Pelanggan (contoh: E4005), Nama, No Telp, atau SN Modem..." data-input="handle-dashboard-crm-search">
+                        <button type="button" class="btn btn-dark btn-sm" data-click="handle-dashboard-crm-search-2" style="white-space:nowrap;">
+                            Cari Pelanggan
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dash-crm-result-area" style="display:flex; flex-direction:column; gap:10px;"></div>
+            </div>
+
+            
+            <!-- SECTION 6: CEK STATUS & BALASAN CS (MENU DASHBOARD)     -->
+            
+            <section id="cs-section-accounts" class="hidden" aria-labelledby="cs-accounts-title" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="dash-panel-card">
+                    <div class="dash-panel-title">
+                        <h2 id="cs-accounts-title" class="cs-accounts-heading">Akun Petugas CS</h2>
+                        <button type="button" class="btn btn-primary btn-sm" data-click="new-cs-account">Tambah Akun</button>
+                    </div>
+                    <p id="cs-accounts-status" role="status" class="cs-accounts-status"></p>
+                    <div id="cs-accounts-list" class="ticket-table-card"></div>
+                </div>
+            </section>
+
+            <div id="cs-section-status" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+                <div class="dash-panel-card">
+                    <div class="dash-panel-title">
+                        <span>Cek Status &amp; Balasan CS</span>
+                        <button type="button" class="btn btn-outline btn-sm" data-click="navigate-cs-section-overview">← Kembali ke Dashboard</button>
+                    </div>
+
+                    <form data-submit="handle-search-ticket-status" style="display:flex; flex-direction:column; gap:10px; margin-bottom:14px;">
+                        <label class="form-label" for="track-search-input">Cari Riwayat Akun Ini</label>
+                        <div class="input-action-row">
+                            <input type="text" id="track-search-input" class="input-control" placeholder="Cari tiket dari akun yang sedang masuk" data-input="handle-status-live-search">
+                            <button type="submit" class="btn btn-primary" style="white-space:nowrap;">
+                                <svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                Cek Status
+                            </button>
+                            <button type="button" class="btn btn-outline" data-click="reset-status-search-filter" style="white-space:nowrap;">Reset</button>
+                        </div>
+                    </form>
+
+                    <div class="filter-pills" id="status-complain-filter-pills" style="margin-bottom:16px;">
+                        <span class="filter-group-label">Filter Complain:</span>
+                        <button type="button" id="stf-ALL" class="f-pill active" data-click="set-status-complain-filter-all">Semua</button>
+                        <button type="button" id="stf-Jaringan" class="f-pill" data-click="set-status-complain-filter-jaringan">Jaringan</button>
+                        <button type="button" id="stf-CPE Rusak" class="f-pill" data-click="set-status-complain-filter-cpe-rusak">CPE Rusak</button>
+                        <button type="button" id="stf-Pindah Lokasi Baru" class="f-pill" data-click="set-status-complain-filter-pindah-lokasi-baru">Pindah Lokasi Baru</button>
+                        <button type="button" id="stf-Dismantle" class="f-pill" data-click="set-status-complain-filter-dismantle">Dismantle</button>
+                        <button type="button" id="stf-Refund" class="f-pill" data-click="set-status-complain-filter-refund">Refund</button>
+                        <button type="button" id="stf-Pelanggan Baru" class="f-pill" data-click="set-status-complain-filter-pelanggan-baru">Pelanggan Baru</button>
+                    </div>
+
+                    <div id="track-results-area" style="display:flex; flex-direction:column; gap:14px;"></div>
+
+                </div>
+            </div>
+
+                </div><!-- /.cs-main-col -->
+            </div><!-- /.cs-app-shell -->
+        </div>
+    </div>
+
+
+
+    
+    <!-- MODAL DETAIL & EDIT TIKET (ADMIN = EDITABLE, CS01/02 = READ-ONLY)   -->

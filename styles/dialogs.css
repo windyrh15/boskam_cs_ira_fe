@@ -1,0 +1,201 @@
+/* ========================================================= */
+/* MODALS                                                    */
+/* ========================================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    animation: modalBackdropIn 0.22s ease both;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 720px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.modal-head {
+    background: #0f172a;
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.modal-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-foot {
+    padding: 14px 20px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.detail-field-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+@media (min-width: 640px) {
+    .detail-field-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Upload bukti transfer (form Refund) */
+.proof-drop {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1.5px dashed var(--primary-border);
+    border-radius: var(--radius-md);
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.proof-drop:hover { border-color: var(--primary); }
+.proof-drop strong { display: block; font-size: 13.5px; }
+.proof-drop span.proof-hint { display: block; font-size: 12px; color: var(--text-muted); font-weight: 400; }
+.proof-preview {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+}
+.proof-preview img {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    cursor: zoom-in;
+    flex-shrink: 0;
+}
+.proof-preview .proof-meta { flex: 1; min-width: 0; font-size: 13px; }
+.proof-preview .proof-meta .proof-name { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.proof-preview .proof-meta .proof-size { font-size: 12px; color: var(--text-muted); }
+body.dark-theme .proof-drop { background: #0f172a; border-color: #475569; color: #bae6fd; }
+body.dark-theme .proof-preview { background: #0f172a; border-color: #334155; }
+
+/* ===== Animasi scroll (muncul saat scroll turun & naik) ===== */
+.sr-pre { opacity: 0; }
+@keyframes srFromBottom { from { opacity: 0; translate: 0 34px; scale: 0.985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes srFromTop { from { opacity: 0; translate: 0 -34px; scale: 0.985; } to { opacity: 1; translate: 0 0; scale: 1; } }
+.sr-up { animation: srFromBottom 0.6s cubic-bezier(.2,.7,.2,1) backwards; }
+.sr-down { animation: srFromTop 0.6s cubic-bezier(.2,.7,.2,1) backwards; }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 9999; pointer-events: none;
+    background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6); box-shadow: 0 0 8px rgba(59,130,246,0.6); transition: width 0.08s linear; }
+.scroll-fab-wrap { position: fixed; right: 18px; bottom: 64px; z-index: 60; display: flex; flex-direction: column; gap: 8px; }
+.scroll-fab { width: 42px; height: 42px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.35); cursor: pointer; padding: 0;
+    background: rgba(15,23,42,0.92); color: #fff; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px -6px rgba(15,23,42,0.5); backdrop-filter: blur(6px);
+    opacity: 0; visibility: hidden; translate: 0 10px; transition: opacity .25s ease, translate .25s ease, visibility .25s, background .16s ease; }
+.scroll-fab.show { opacity: 1; visibility: visible; translate: 0 0; }
+.scroll-fab:hover { background: #0284c7; }
+.scroll-fab:active { scale: 0.92; }
+.scroll-fab svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .sr-up, .sr-down { animation: none; } .sr-pre { opacity: 1; } }
+
+.cs-account-dialog {
+    border: 0;
+    padding: 0;
+    margin: auto;
+    width: min(560px, calc(100% - 32px));
+}
+
+.cs-account-dialog:not([open]) {
+    display: none;
+}
+
+.cs-account-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.cs-account-delete-dialog {
+    max-width: 420px;
+}
+
+.cs-account-dialog-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.cs-account-dialog .modal-foot {
+    justify-content: flex-end;
+}
+
+.cs-account-error {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.cs-account-error:empty {
+    display: none;
+}
+
+.ticket-read-fields dt {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ticket-read-fields dd {
+    margin: 3px 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ticket-edit-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ticket-link-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ticket-icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px;
+}
+
+#ticket-detail-modal input[readonly],
+#ticket-detail-modal textarea[readonly],
+#ticket-detail-modal select:disabled {
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    opacity: 1;
+}

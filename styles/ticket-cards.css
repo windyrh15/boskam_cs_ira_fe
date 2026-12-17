@@ -1,0 +1,290 @@
+/* ========================================================= */
+/* ID CARD UI FOR TICKETS                                    */
+/* ========================================================= */
+.ticket-id-card {
+    background: #ffffff;
+    border: 1px solid var(--border-strong);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.12);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.22s ease;
+    animation: cardReveal 0.38s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--card-index, 0) * 55ms);
+    position: relative;
+    will-change: transform, opacity;
+}
+.ticket-id-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 18px 34px -10px rgba(2, 132, 199, 0.2);
+}
+
+.idcard-header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0369a1 100%);
+    color: #fff;
+    padding: 10px 16px 14px;
+    position: relative;
+    overflow: hidden;
+}
+.idcard-header.cat-new {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #0284c7 100%);
+}
+.idcard-header.cat-complain {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #0e7490 100%);
+}
+.idcard-header::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: -28px;
+    width: 110px;
+    height: 110px;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(56, 189, 248, 0) 70%);
+    pointer-events: none;
+}
+
+.idcard-lanyard-slot {
+    width: 44px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.26);
+    margin: 0 auto 10px;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.idcard-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.idcard-chip-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.idcard-chip {
+    width: 32px;
+    height: 24px;
+    border-radius: 5px;
+    background: linear-gradient(135deg, #fde68a 0%, #f59e0b 55%, #d97706 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    position: relative;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 0 1px rgba(120, 53, 15, 0.25);
+}
+.idcard-chip::before, .idcard-chip::after {
+    content: "";
+    position: absolute;
+    background: rgba(120, 53, 15, 0.35);
+}
+.idcard-chip::before { left: 0; right: 0; top: 50%; height: 1px; }
+.idcard-chip::after { top: 0; bottom: 0; left: 50%; width: 1px; }
+
+.idcard-micro-title {
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #93c5fd;
+    line-height: 1.1;
+}
+
+.idcard-number {
+    font-family: var(--font-mono);
+    font-size: 14.5px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    margin-top: 2px;
+}
+
+.sla-age-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+}
+.sla-ok { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+.sla-warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
+.sla-crit { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+
+.idcard-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    flex-shrink: 0;
+}
+.idcard-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+}
+.dot-open { background: #0284c7; }
+.dot-proses { background: #d97706; }
+.dot-selesai { background: #059669; }
+
+.idcard-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    flex: 1;
+    background: radial-gradient(circle at 100% 100%, rgba(240, 249, 255, 0.65) 0%, #ffffff 60%);
+}
+
+.idcard-identity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.idcard-photo {
+    width: 60px;
+    height: 68px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.18), 0 0 0 1px #bae6fd;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    font-weight: 900;
+    color: #0369a1;
+    letter-spacing: -0.02em;
+    position: relative;
+    flex-shrink: 0;
+}
+.idcard-photo.photo-complain {
+    background: linear-gradient(145deg, #eef2ff 0%, #c7d2fe 100%);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.16), 0 0 0 1px #c7d2fe;
+    color: #3730a3;
+}
+.idcard-photo-badge {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    background: #0f172a;
+    color: #fff;
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.idcard-identity-info {
+    flex: 1;
+    min-width: 0;
+}
+.idcard-field-label {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+.idcard-holder-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+.idcard-phone-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 7px;
+}
+
+.idcard-meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.idcard-meta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--border-color);
+}
+.idcard-meta-val {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+    word-break: break-word;
+}
+.idcard-meta-val-sm {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-top: 1px;
+}
+
+.idcard-footer {
+    padding: 11px 16px;
+    background: #f8fafc;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.idcard-barcode-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+}
+.idcard-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.ticket-card-clickable {
+    cursor: pointer;
+}

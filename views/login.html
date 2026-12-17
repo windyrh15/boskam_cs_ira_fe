@@ -1,0 +1,33 @@
+    <div id="unified-login-screen" class="cs-login-wrapper" style="min-height:100vh; background:transparent;">
+        <div class="cs-login-card">
+            <div style="display:flex; align-items:center; gap:12px; margin-bottom:20px;">
+                <div style="width:52px; height:52px; background:transparent; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <img src="assets/brand-986fa417d43b.png" alt="PT. BOSKAM ARTHA TAMA" style="width:100%; height:100%; object-fit:contain; display:block; background:transparent;">
+                </div>
+                <div>
+                    <div class="brand-company-label" style="color:#0284c7;">PT. BOSKAM ARTHA TAMA</div>
+                    <h2 style="font-size:18px; font-weight:800; color:#0f172a;">Login Portal &amp; Dashboard CS</h2>
+                    <p style="font-size:12.5px; color:var(--text-muted);">Satu Username &amp; Password untuk membuka Portal Pelanggan dan Dashboard CS</p>
+                </div>
+            </div>
+
+            <form data-submit="handle-unified-login" style="display:flex; flex-direction:column; gap:15px;">
+                <div class="form-group">
+                    <label class="form-label" for="unified_login_id">Username <span class="req">*</span></label>
+                    <input type="text" id="unified_login_id" class="input-control mono" required autocomplete="username" placeholder="Masukkan Username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="unified_login_pass">Password <span class="req">*</span></label>
+                    <input type="password" id="unified_login_pass" class="input-control" required autocomplete="current-password" placeholder="Masukkan Password">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:4px;">
+                    Masuk ke Aplikasi
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+<!-- MODAL DETAIL PELANGGAN AKTIF (TAMBAHAN FITUR DETAIL)                -->

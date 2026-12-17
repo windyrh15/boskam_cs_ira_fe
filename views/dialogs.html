@@ -1,0 +1,390 @@
+    <div id="ticket-detail-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <h3 id="modal-ticket-id" class="mono" style="font-size:15.5px; font-weight:800;">—</h3>
+                        <span id="modal-ticket-cat-badge" class="badge badge-blue">Kategori</span>
+                        <span id="modal-ticket-mode" class="badge badge-slate">Detail Tiket</span>
+                    </div>
+                    <p id="modal-ticket-time" style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Waktu</p>
+                    <p id="modal-ticket-submitter" style="font-size:11.5px; color:#cbd5e1; margin-top:2px;"></p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-ticket-detail-modal">Tutup</button>
+            </div>
+
+            <div class="modal-body">
+                <dl id="ticket-read-fields" class="detail-field-grid ticket-read-fields"></dl>
+                <div id="ticket-edit-fields" class="ticket-edit-fields hidden">
+                    <p id="ticket-edit-hint" class="readonly-notice-banner hidden"></p>
+                    <div class="detail-field-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-name">
+                                <span>Nama / ID Pelanggan</span>
+                                <button type="button" id="modal-btn-autofill-csv" class="link-btn" data-click="auto-fill-modal-from-crm">Isi Otomatis dari CSV</button>
+                            </label>
+                            <input type="text" id="edit-t-name" class="input-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-phone">No Telp / WhatsApp</label>
+                            <input type="text" id="edit-t-phone" class="input-control mono">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-subcat">Sub-Kategori / Status Coverage</label>
+                            <select id="edit-t-subcat" class="select-control"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-nik">NIK Pelanggan</label>
+                            <input type="text" id="edit-t-nik" class="input-control mono">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-longlat">Koordinat GPS (Long Lat)</label>
+                            <input type="text" id="edit-t-longlat" class="input-control mono">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-location-link">Link Lokasi</label>
+                            <input type="url" id="edit-t-location-link" class="input-control" maxlength="2048" pattern="https?://.+">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-schedule">Jadwal Kunjungan</label>
+                            <input type="date" id="edit-t-schedule" class="input-control" aria-describedby="edit-t-schedule-original">
+                            <small id="edit-t-schedule-original" class="hidden"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-t-address">Alamat Lengkap & Wilayah Administratif</label>
+                        <textarea id="edit-t-address" rows="2" class="textarea-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-t-notes">Catatan Pelanggan (Nama Jalan, No. Rumah & Patokan / Keluhan)</label>
+                        <textarea id="edit-t-notes" rows="2" class="textarea-control"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="edit-t-status">Status Penanganan Tiket</label>
+                        <select id="edit-t-status" class="select-control">
+                            <option value="Open">Open (Menunggu)</option>
+                            <option value="Proses">Proses Penanganan</option>
+                            <option value="Selesai">Selesai</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="edit-t-reply">Balasan / Catatan Resmi Petugas CS (Tampil di Portal Pelanggan)</label>
+                        <textarea id="edit-t-reply" rows="3" class="textarea-control" placeholder="Tuliskan balasan resmi untuk pelanggan..."></textarea>
+                    </div>
+                </div>
+                <!-- Data Refund (hanya tampil untuk tiket Refund) -->
+                <div id="modal-refund-section" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+                    <hr style="border:none; border-top:1px dashed var(--border-strong); margin:2px 0;">
+                    <div class="detail-field-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-refund-bank">Nama Bank</label>
+                            <input type="text" id="edit-t-refund-bank" class="input-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-refund-name">Nama Pemilik Rekening</label>
+                            <input type="text" id="edit-t-refund-name" class="input-control">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="edit-t-refund-number">
+                                <span>No. Rekening</span>
+                                <button type="button" class="link-btn" data-click="copy-refund-account-number">Salin</button>
+                            </label>
+                            <input type="text" id="edit-t-refund-number" class="input-control mono">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bukti Transfer</label>
+                        <div id="modal-refund-proof-empty" class="hidden" style="font-size:12.5px; color:var(--text-muted);">Pelanggan belum melampirkan bukti transfer.</div>
+                        <div id="modal-refund-proof-wrap" class="proof-preview hidden">
+                            <img id="modal-refund-proof-img" alt="Bukti transfer" data-click="open-refund-proof-image-2">
+                            <div class="proof-meta">
+                                <div id="modal-refund-proof-name" class="proof-name">-</div>
+                                <div class="proof-size">Klik gambar untuk memperbesar</div>
+                            </div>
+                            <button type="button" class="btn btn-outline btn-sm" data-click="open-refund-proof-image-2">Buka ↗</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ticket-link-actions" role="group" aria-label="Tautan peta dan kontak">
+                    <a id="modal-location-link" target="_blank" rel="noopener noreferrer" class="btn btn-outline ticket-icon-btn hidden" aria-label="Buka link lokasi" title="Buka link lokasi">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a4 4 0 0 0 6 .2l3-3a4 4 0 0 0-6-5.6l-1.7 1.7"/><path d="M14 11a4 4 0 0 0-6-.2l-3 3a4 4 0 0 0 6 5.6l1.7-1.7"/></svg>
+                    </a>
+                    <a id="modal-btn-maps" target="_blank" rel="noopener noreferrer" class="btn btn-outline ticket-icon-btn hidden" aria-label="Buka koordinat di Google Maps" title="Buka koordinat di Google Maps">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    </a>
+                    <button type="button" class="btn btn-outline ticket-icon-btn" data-click="copy-active-ticket-wa-format" aria-label="Salin format WhatsApp" title="Salin format WhatsApp">
+                        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="modal-btn-delete" class="btn btn-rose btn-sm" data-click="delete-active-ticket">Hapus Tiket</button>
+                    <button type="button" class="btn btn-emerald btn-sm" data-click="open-active-ticket-in-whats-app">Chat WhatsApp ↗</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" id="modal-ticket-cancel" data-click="close-ticket-detail-modal">Tutup</button>
+                    <button type="button" id="modal-btn-save" class="btn btn-primary btn-sm" data-click="save-active-ticket-changes">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MODAL DETAIL PELANGGAN CRM (ADMIN = EDITABLE, CS01/02 = READ-ONLY)  -->
+    
+    <div id="crm-detail-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-head">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <h3 id="crm-detail-id" class="mono" style="font-size:15.5px; font-weight:800;">ID</h3>
+                        <span id="crm-detail-status-badge" class="badge badge-emerald">AKTIF</span>
+                        <span id="crm-detail-lock-badge" class="badge badge-amber hidden">View Only</span>
+                    </div>
+                    <p id="crm-detail-time" style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Sumber: Data CSV CRM</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-crm-detail-modal">Tutup</button>
+            </div>
+
+            <div class="modal-body">
+                <div id="crm-detail-readonly-alert" class="readonly-notice-banner hidden" style="padding:10px 12px; font-size:12px;">
+                    <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <span>Data direktori pelanggan hanya dapat diedit oleh Admin.</span>
+                </div>
+
+                <div class="detail-field-grid">
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-id">ID Pelanggan</label>
+                        <input type="text" id="crm-d-id" class="input-control mono" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-nama">Nama Pelanggan</label>
+                        <input type="text" id="crm-d-nama" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-telp">No Telp / WhatsApp</label>
+                        <input type="text" id="crm-d-telp" class="input-control mono">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-status">Status Pelanggan</label>
+                        <select id="crm-d-status" class="select-control"></select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-paket">Paket Saat Ini</label>
+                        <input type="text" id="crm-d-paket" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-sn">SN Modem (CPE)</label>
+                        <input type="text" id="crm-d-sn" class="input-control mono">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-bts">BTS</label>
+                        <input type="text" id="crm-d-bts" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-cluster">Cluster</label>
+                        <input type="text" id="crm-d-cluster" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-billing">Status Billing</label>
+                        <input type="text" id="crm-d-billing" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-provinsi">Provinsi</label>
+                        <input type="text" id="crm-d-provinsi" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-kota">Kab / Kota</label>
+                        <input type="text" id="crm-d-kota" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-kecamatan">Kecamatan</label>
+                        <input type="text" id="crm-d-kecamatan" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-kelurahan">Kelurahan / Desa</label>
+                        <input type="text" id="crm-d-kelurahan" class="input-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-lat">Latitude</label>
+                        <input type="text" id="crm-d-lat" class="input-control mono" inputmode="decimal">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="crm-d-lng">Longitude</label>
+                        <input type="text" id="crm-d-lng" class="input-control mono" inputmode="decimal">
+                    </div>
+                </div>
+
+                <hr style="border:none; border-top:1px dashed var(--border-strong); margin:2px 0;">
+
+                <div class="form-group">
+                    <label class="form-label">Tautan Peta & Kontak</label>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <a id="crm-detail-btn-maps" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="flex:1;">Buka Maps ↗</a>
+                        <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-click="copy-crm-detail-info">Salin Data</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="crm-detail-btn-delete" class="btn btn-rose btn-sm" data-click="delete-crm-detail-customer">Hapus Pelanggan</button>
+                    <button type="button" class="btn btn-emerald btn-sm" data-click="open-crm-detail-in-whats-app">Chat WhatsApp ↗</button>
+                </div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" class="btn btn-outline btn-sm" data-click="close-crm-detail-modal">Batal</button>
+                    <button type="button" id="crm-detail-btn-save" class="btn btn-primary btn-sm" data-click="save-crm-detail-changes">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- POPUP MODAL DETAIL STATUS & BALASAN CS (PORTAL PELANGGAN)         -->
+    
+    <div id="customer-status-modal" class="modal-backdrop hidden" data-click="close-customer-status-modal">
+        <div class="modal-box" style="max-width:560px;">
+            <div class="modal-head">
+                <div>
+                    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                        <h3 id="csm-ticket-id" class="mono" style="font-size:15.5px; font-weight:800;">—</h3>
+                        <span id="csm-status-badge" class="badge badge-blue">Open</span>
+                    </div>
+                    <p id="csm-created-at" style="font-size:11.5px; color:#94a3b8; margin-top:2px;">Waktu</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-customer-status-modal-2">Tutup ✕</button>
+            </div>
+            <div id="csm-body" class="modal-body"></div>
+            <div class="modal-foot">
+                <button type="button" id="csm-btn-copy" class="btn btn-outline btn-sm">Salin Info Tiket</button>
+                <button type="button" class="btn btn-primary btn-sm" data-click="close-customer-status-modal-2">Selesai</button>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- MODAL KELOLA AKUN CS (KHUSUS ADMIN)                                 -->
+    
+    <!-- MODAL PILIH FORMAT EXPORT (CSV / PDF)                               -->
+    
+    <div id="export-format-modal" class="modal-backdrop hidden" data-click="close-export-format-modal">
+        <div class="modal-box" style="max-width:420px;">
+            <div class="modal-head">
+                <div>
+                    <h3 style="font-size:15.5px; font-weight:800;">Export Riwayat Tiket</h3>
+                    <p style="font-size:12px; color:#94a3b8;">Pilih format file yang ingin diunduh atau dicetak</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-export-format-modal-2">Tutup ✕</button>
+            </div>
+            <div class="modal-body" style="gap:10px;">
+                <button type="button" class="btn btn-primary btn-block" data-click="close-export-format-modal-export-tickets-csv">
+                    Export CSV (.csv)
+                </button>
+                <button type="button" class="btn btn-dark btn-block" data-click="close-export-format-modal-export-tickets-pdf">
+                    Export PDF (Cetak / Simpan PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+        <!-- MODAL PENGATURAN KONEKSI & INTEGRASI CLOUD (KHUSUS ADMIN)           -->
+    
+    <div id="conn-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="max-width:600px;">
+            <div class="modal-head">
+                <div>
+                    <h3 style="font-size:15.5px; font-weight:800;">Pengaturan Integrasi</h3>
+                    <p style="font-size:12px; color:#94a3b8;">Sinkronisasi melalui server dan kontak WhatsApp</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-connection-modal">Tutup</button>
+            </div>
+
+            <div class="modal-body">
+                <p>Data disinkronkan melalui server Boskam. Koneksi Firebase, Supabase, dan Google Sheets belum dikonfigurasi.</p>
+
+                <div class="form-group">
+                    <label class="form-label" for="m-wa-cs">Nomor WhatsApp CS (Format 62...)</label>
+                    <input type="tel" id="m-wa-cs" class="input-control mono" placeholder="628xxxxxxxxxx" data-input="normalize-field">
+                </div>
+            </div>
+
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-click="close-connection-modal">Batal</button>
+                <button type="button" class="btn btn-primary btn-sm" data-click="save-manual-connection-settings">Simpan Konfigurasi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+
+    <dialog id="cs-account-editor" class="modal-box cs-account-dialog" aria-labelledby="cs-account-form-title">
+        <form id="cs-account-form" data-submit="save-cs-account" class="cs-account-dialog-form">
+            <div class="modal-head">
+                <h2 id="cs-account-form-title" class="cs-accounts-heading">Tambah Akun Petugas</h2>
+            </div>
+            <div class="modal-body">
+                    <div class="detail-field-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_id">Username</label>
+                            <input type="text" id="new_acc_id" class="input-control mono" required maxlength="100" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_name">Nama Petugas</label>
+                            <input type="text" id="new_acc_name" class="input-control" required maxlength="150">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_phone">Nomor HP (opsional)</label>
+                            <input type="tel" id="new_acc_phone" class="input-control" maxlength="32" autocomplete="off" placeholder="Contoh: 081234567890">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_email">Email (opsional)</label>
+                            <input type="email" id="new_acc_email" class="input-control" maxlength="254" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_pass">Kata Sandi</label>
+                            <input type="password" id="new_acc_pass" minlength="8" maxlength="72" class="input-control" required autocomplete="new-password" aria-describedby="cs-password-help">
+                            <small id="cs-password-help">Minimal 8 karakter.</small>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="new_acc_role">Hak Akses</label>
+                            <select id="new_acc_role" class="select-control">
+                                <option value="viewer">Viewer</option>
+                                <option value="cs">CS</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                <p id="cs-account-edit-error" class="cs-account-error" role="alert"></p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn btn-outline btn-sm" data-click="cancel-cs-account">Batal</button>
+                <button type="submit" class="btn btn-primary btn-sm">Simpan Akun</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="cs-account-delete" class="modal-box cs-account-dialog cs-account-delete-dialog" aria-labelledby="cs-account-delete-title" aria-describedby="cs-account-delete-description">
+        <div class="modal-head">
+            <h2 id="cs-account-delete-title" class="cs-accounts-heading">Hapus Akun Petugas?</h2>
+        </div>
+        <div class="modal-body">
+            <p><strong id="cs-account-delete-identity"></strong></p>
+            <p id="cs-account-delete-description">Akun ini akan kehilangan akses login. Tiket terkait tetap tersimpan.</p>
+            <p id="cs-account-delete-error" class="cs-account-error" role="alert"></p>
+        </div>
+        <div class="modal-foot">
+            <button type="button" class="btn btn-outline btn-sm" data-click="cancel-delete-cs-account" autofocus>Batal</button>
+            <button type="button" id="cs-account-delete-confirm" class="btn btn-rose btn-sm" data-click="confirm-delete-cs-account">Hapus Akun</button>
+        </div>
+    </dialog>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f172a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="icon" href="assets/brand-67f4dade0c7f.png">
+    <title>Portal Pelanggan & Dashboard CS Terpadu</title>
+    <!-- Leaflet CSS untuk Peta Interaktif bergaya Saleskit -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
+    <link rel="stylesheet" href="styles/base.css">
+    <link rel="stylesheet" href="styles/navigation.css">
+    <link rel="stylesheet" href="styles/forms.css">
+    <link rel="stylesheet" href="styles/customer.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/ticket-cards.css">
+    <link rel="stylesheet" href="styles/dialogs.css">
+
+<link rel="stylesheet" href="styles/motion.css">
+
+<link rel="stylesheet" href="styles/header.css">
+</head>
+<body class="mode-customer-bg">
+
+    <div id="toast-container" aria-live="polite"></div>
+
+    
+    <!-- TOP GLOBAL SWITCHER: PORTAL PELANGGAN VS DASHBOARD CS               -->
+    
+    
+    <!-- UNIFIED LOGIN GATE (PORTAL PELANGGAN & DASHBOARD CS)              -->
+    
+<!-- include:login -->
+    <div id="app-authenticated-shell" class="hidden">
+<!-- include:header -->
+<!-- include:customer -->
+<!-- include:dashboard -->
+<!-- include:dialogs -->
+    </div><!-- /#app-authenticated-shell -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" integrity="sha384-9nhczxUqK87bcKHh20fSQcTGD4qq5GhayNYSYWqwBkINBhOfQLg/P5HG5lF1urn4" crossorigin="anonymous"></script>
+
+    
+    <!-- JAVASCRIPT TERPADU: PORTAL PELANGGAN + DASHBOARD CS + RBAC          -->
+    
+    <script src="js/api.js"></script>
+    <script src="js/bootstrap.js"></script>
+    <script src="js/registration.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/submission.js"></script>
+    <script src="js/tracking.js"></script>
+    <script src="js/staff.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/dashboard-overview.js"></script>
+    <script src="js/dashboard-lists.js"></script>
+    <script src="js/ticket-detail.js"></script>
+    <script src="js/crm-detail.js"></script>
+    <script src="js/refund.js"></script>
+    <script src="js/ticket-export.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/accounts.js"></script>
+    <script src="js/crm.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/actions.js"></script>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    <div class="scroll-fab-wrap">
+        <button type="button" id="scroll-up-btn" class="scroll-fab" title="Ke atas" aria-label="Scroll ke atas"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button>
+        <button type="button" id="scroll-down-btn" class="scroll-fab" title="Ke bawah" aria-label="Scroll ke bawah"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+    </div>
+
+    <script src="js/motion.js"></script>
+</body>
+</html>

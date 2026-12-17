@@ -1,0 +1,29 @@
+/* ===================================================================== */
+/* MERAPIKAN TEKS BRAND DI HEADER                                        */
+/* - jarak antar baris dibuat rata (sebelumnya label menempel ke judul,  */
+/*   sedangkan subjudul berjarak lebih jauh)                             */
+/* - logo Internet Rakyat diberi garis pemisah agar teks tidak menempel  */
+/* - teks header tidak ikut terblok saat diklik/diseret                  */
+/* ===================================================================== */
+.global-topbar .brand-logo > div:not(.brand-logos-strip) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+}
+.global-topbar .brand-company-label { line-height: 1.15; margin-bottom: 0; }
+.global-topbar .brand-title { line-height: 1.2; }
+.global-topbar .brand-sub { line-height: 1.25; }
+
+@media (min-width: 900px) {
+    .global-topbar .brand-logo > .brand-logo-tile-ir {
+        margin-left: 10px;
+        padding-left: 14px;
+        border-left: 1px solid rgba(148, 163, 184, 0.28);
+    }
+}
+.global-topbar .brand-logo {
+    -webkit-user-select: none;
+    user-select: none;
+}
